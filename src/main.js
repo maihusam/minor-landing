@@ -15,7 +15,7 @@ const ua = navigator.userAgent
 const phone = /Android|iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)
 const os = /Macintosh/.test(ua) ? 'mac' : /Windows/.test(ua) || phone ? 'windows' : /Linux/.test(ua) ? 'linux' : 'windows'
 const here = release[os]
-const link = (f) => `./download/${f.file}`
+const link = (f) => f.url ?? `./download/${f.file}`
 
 /** An installer is no use on a phone, so the page is passed on to the computer instead. */
 async function pass(e) {

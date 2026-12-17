@@ -1,13 +1,20 @@
 import { copyFileSync, createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { defineConfig } from 'vite'
+import hosted from './release.json' with { type: 'json' }
 import links from './site.config.js'
 
 const here = import.meta.dirname
 const app = resolve(here, '../analog')
 const built = join(app, 'dist')
 
-// Only installers that exist are offered. They come from the app's dist folder, so a new
+// The app's folder is not part of this repository, so Vercel cannot read it. There (and in any
+// checkout without the app) the version and installers come from release.json. An installer with
+// no url is left out, so the page never offers a download that does not work.
+const local = !process.env.VERCEL && existsSync(join(app, 'package.json'))
+const online = (f) => (f?.url ? f : null)
+
+// Locally, only installers that exist are offered. They come from the app's dist folder, so a new
 // installer there shows up here after the next build of this page.
 const newest = (test) =>
   !existsSync(built)
@@ -16,9 +23,11 @@ const newest = (test) =>
         .filter((f) => test.test(f))
         .map((file) => ({ file, at: statSync(join(built, file)).mtimeMs, mb: Math.round(statSync(join(built, file)).size / 1e6) }))
         .sort((a, b) => b.at - a.at)[0] ?? null)
-const version = JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).version
-const release = { windows: newest(/-setup\.exe$/), mac: newest(/\.dmg$/), linux: newest(/\.(AppImage|deb)$/) }
-const files = Object.values(release).filter(Boolean)
+const version = local ? JSON.parse(readFileSync(join(app, 'package.json'), 'utf8')).version : hosted.version
+const release = local
+  ? { windows: newest(/-setup\.exe$/), mac: newest(/\.dmg$/), linux: newest(/\.(AppImage|deb)$/) }
+  : { windows: online(hosted.windows), mac: online(hosted.mac), linux: online(hosted.linux) }
+const files = local ? Object.values(release).filter(Boolean) : []
 const NAMES = { github: 'GitHub', changelog: 'Changelog', contact: 'Contact' }
 
 export default defineConfig({

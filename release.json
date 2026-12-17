@@ -1,0 +1,6 @@
+{
+  "version": "1.0.0",
+  "windows": { "file": "Analog-1.0.0-setup.exe", "mb": 111, "url": "" },
+  "mac": null,
+  "linux": null
+}
