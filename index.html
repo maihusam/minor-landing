@@ -3,95 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Analog: find what’s hiding in your logs</title>
-<meta name="description" content="Analog is a desktop app that reads a security log on your own computer, flags what looks wrong and shows you the evidence.">
-<meta name="theme-color" content="#0c0d0e">
-<meta property="og:title" content="Analog: find what’s hiding in your logs">
-<meta property="og:description" content="Reads a security log on your own computer, flags what looks wrong and shows you the evidence.">
+<title>Analog: every log has a rhythm</title>
+<meta name="description" content="Analog is a Windows app that reads a security log on your own computer and finds the lines that don’t belong.">
+<meta name="theme-color" content="#e8ecee">
+<link rel="canonical" href="https://analog.sanyam.online/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="./ui/overview-dark.webp">
+<meta property="og:url" content="https://analog.sanyam.online/">
+<meta property="og:title" content="Analog: every log has a rhythm">
+<meta property="og:description" content="A Windows app that reads a security log on your own computer and finds the lines that don’t belong.">
+<meta property="og:image" content="https://analog.sanyam.online/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./icon.png">
-<link rel="preload" as="image" media="(max-width: 600px)" href="./ui/overview-dark-p.webp" fetchpriority="high">
-<link rel="preload" as="image" media="(min-width: 601px)" href="./ui/overview-dark-s.webp" imagesrcset="./ui/overview-dark-s.webp 1100w, ./ui/overview-dark.webp 2400w" imagesizes="(max-width: 1240px) 94vw, 1180px" fetchpriority="high">
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="wide">
-  <a class="name" href="#main" aria-label="Analog, top of page"><svg viewBox="246 262 532 500" aria-hidden="true"><path d="%MARK%"/></svg><span>nalog</span></a>
-  <nav aria-label="Page"><a href="#features">Features</a><a href="#showcase">Showcase</a><a href="#download">Download</a></nav>
-  <a class="btn small" href="#download" data-get>Download</a>
-</div></header>
-
-<main id="main">
-<section class="hero wide">
-  <h1>Find what’s hiding in your logs.</h1>
-  <p class="lead">Analog reads a security log on your own computer, flags what looks wrong and shows you the evidence.</p>
-  <div class="actions">
-    <a class="btn" href="#download" data-get="main">Download for Windows</a>
-    <a class="btn quiet" href="#showcase">Look around the app</a>
+<header class="top"><a data-logo href="#top" aria-label="Analog"><svg viewBox="246 262 532 500" aria-hidden="true"><path d="%MARK%"/></svg><span aria-hidden="true">nalog</span></a><a href="#get">Download</a></header>
+<main id="top">
+<div class="story">
+  <div class="stage"><canvas aria-hidden="true"></canvas><div class="marks" aria-hidden="true"></div></div>
+  <div class="steps">
+    <section><div><h1>Every log has a rhythm</h1><p>These are 20,000 lines of a log, a dot for each. Analog is a Windows app that finds the lines that don’t belong.</p></div></section>
+    <section><div><h2>A hill for every working day</h2><p>Each row is a day and the hills are office hours. <b>The flat part is the weekend</b>, and the sharp peak is a minute that went wrong.</p></div></section>
+    <section><div><h2>Nine places to look</h2><div class="nine" role="group" aria-label="The nine alerts"></div></div></section>
+    <section><div><h2>3:42, with nobody around</h2><p>Someone signs in as Anita in the flat hours before dawn, from Moscow. Anita works <b>nine to five, in Bhopal</b>. Analog puts this one at the top.</p></div></section>
   </div>
-  <p class="note"><span data-fine>Version %VERSION%</span> <a href="#download">Other systems</a></p>
-  <div class="window lift" id="hero">
-    <picture><source media="(max-width: 600px)" srcset="./ui/overview-dark-p.webp" width="1100" height="1000"><img src="./ui/overview-dark-s.webp" srcset="./ui/overview-dark-s.webp 1100w, ./ui/overview-dark.webp 2400w" sizes="(max-width: 1240px) 94vw, 1180px" width="1600" height="900" alt="Analog’s overview: six urgent alerts above a globe, with arcs showing where logins came from." fetchpriority="high"></picture>
-    <video data-loop="hero" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-  </div>
-</section>
-
-<section class="features wide" id="features">
-  <h2>What it does</h2>
-  <div class="grid-cards">
-    <article class="card full" data-show>
-      <div class="words"><h3>See when it happened</h3><p>Every alert sits on one timeline. Drag across it to zoom in on a single day.</p></div>
-      <div class="media"><img src="./ui/timeline.webp" width="1760" height="836" loading="lazy" alt="A two-week timeline with nine alerts in eight rows, one row for each rule."><video data-loop="timeline" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-    </article>
-    <article class="card tall" data-show>
-      <div class="words"><h3>Check if it’s normal</h3><p>Each alert is compared with where, when and from which address that person usually signs in.</p></div>
-      <div class="stack"><img src="./ui/normal.webp" width="1230" height="1017" loading="lazy" alt="Anita usually signs in from Bhopal between 09:00 and 17:00. This alert came from Moscow at 03:42."><img src="./ui/hours.webp" width="1230" height="687" loading="lazy" alt="A chart of the hours Anita is usually active, with this alert far outside them."></div>
-    </article>
-    <article class="card" data-show>
-      <div class="words"><h3>Find anything with Ctrl K</h3><p>Alerts, pages and actions in one search.</p></div>
-      <div class="media plain"><img src="./ui/search.webp" width="1060" height="1060" loading="lazy" alt="The search window, listing pages, actions and alerts."><video data-loop="search" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-    </article>
-    <article class="card" data-show>
-      <div class="words"><h3>Know what to check next</h3><p>Every alert has a short checklist that remembers your ticks.</p></div>
-      <div class="media"><img src="./ui/checks.webp" width="1080" height="410" loading="lazy" alt="A checklist: confirm the login with the user, check what the account did, reset the credentials, review other logins."><video data-loop="checks" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div>
-    </article>
-  </div>
-</section>
-
-<section class="showcase" id="showcase"><div class="wide">
-  <div class="top">
-    <div><h2>Look around</h2><p class="lead">These are the app’s real screens, in both themes.</p></div>
-    <div class="controls">
-      <div class="tabs" role="tablist" aria-label="Screens">
-        <button role="tab" id="t-overview" data-view="overview" aria-controls="view" aria-selected="false" tabindex="-1">Overview</button><button role="tab" id="t-timeline" data-view="timeline" aria-controls="view" aria-selected="false" tabindex="-1">Timeline</button><button role="tab" id="t-alerts" data-view="alerts" aria-controls="view" aria-selected="true">Alerts</button><button role="tab" id="t-cases" data-view="cases" aria-controls="view" aria-selected="false" tabindex="-1">Cases</button><i class="pill" aria-hidden="true"></i>
-      </div>
-      <button class="theme" id="theme" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.200"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/></svg><span>Light theme</span></button>
-    </div>
-  </div>
-  <div class="window" id="view" data-view="alerts" role="tabpanel" aria-labelledby="t-alerts">
-    <picture id="pic"><source media="(max-width: 600px)" srcset="./ui/alerts-dark-p.webp" width="1100" height="1000"><img id="shot" src="./ui/alerts-dark-s.webp" srcset="./ui/alerts-dark-s.webp 1100w, ./ui/alerts-dark.webp 2400w" sizes="(max-width: 1240px) 94vw, 1180px" width="1600" height="900" loading="lazy" alt=""></picture>
-    <div class="hot" aria-hidden="true"><b data-view="overview" style="left:8.300%;width:5.300%"></b><b data-view="timeline" style="left:13.700%;width:5%"></b><b data-view="alerts" style="left:18.800%;width:5.600%"></b><b data-view="cases" style="left:24.800%;width:4.200%"></b><b data-theme style="left:96%;width:3%"></b></div>
-  </div>
+</div>
+<section class="more"><div>
+  <div><h2>Only you see it</h2><p>The log is read on your own computer and stays there. There is no account, no upload, and no need for the internet.</p></div>
+  <div><h2>Rules decide</h2><p>The same file always gives the same alerts. If you run Ollama, a small AI model on the same computer can explain one in plain words, marked as advice. The finished case saves as a PDF.</p></div>
+  <ol class="rules">
+    <li><b>Repeated failed logins</b><span>Five failed sign-ins on one account within five minutes.</span></li>
+    <li><b>Login after failures</b><span>Three or more failures, then one that works, within ten minutes.</span></li>
+    <li><b>Port scan</b><span>One address trying several well-known ports within two minutes.</span></li>
+    <li><b>Volume spike</b><span>A minute with at least five times the usual number of events.</span></li>
+    <li><b>Location change</b><span>One account signing in from two places within half an hour.</span></li>
+    <li><b>Many addresses</b><span>One account used from three or more addresses within an hour.</span></li>
+    <li><b>Restricted files</b><span>Someone opening password files or a secrets folder.</span></li>
+    <li><b>Unexpected shutdown</b><span>A machine that went down with nothing in the log to say it was planned.</span></li>
+  </ol>
 </div></section>
-
-<section class="facts wide" aria-label="How it is built">
-  <div><h3>Stays on your computer</h3><p>No account and no cloud. The optional AI model runs on your machine too.</p></div>
-  <div><h3>Eight fixed rules</h3><p>The rules decide what becomes an alert. AI only helps to explain it, and its text is labelled.</p></div>
-  <div><h3>Handles big files</h3><p>A million rows import in about 15 seconds on our own computer.</p></div>
-</section>
-
-<section class="download wide" id="download">
-  <h2>Download Analog</h2>
-  <p class="lead">Version %VERSION%</p>
-  <ul id="systems"></ul>
-  <p class="note" id="warn">The Windows installer isn’t code-signed yet, so Windows may ask you to confirm. Choose “More info”, then “Run anyway”.</p>
+<section class="end" id="get">
+  <svg class="end-cut" viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110C240 30 500 20 780 84S1200 170 1440 60V170H0z"/></svg>
+  <div class="end-in"><svg viewBox="246 262 532 500" aria-hidden="true" class="end-a">%PIECES%</svg>
+  <div><h2>Hear it for yourself</h2><p>For Windows 10 and 11. Bring a CSV log with a time, a user, an IP address and an event type on each line.</p><a class="end-get" href="%DOWNLOAD%">Download Analog, %MB% MB<span class="arrow" aria-hidden="true">↓</span></a><p>The installer isn’t signed yet, so Windows may ask you to confirm.</p></div></div>
+  <footer><span>Analog %VERSION%</span><span>Every dot is a line of the app’s sample log. Its people are made up.</span></footer>
 </section>
 </main>
-
-<footer class="wide"><span class="name"><svg viewBox="246 262 532 500" aria-hidden="true"><path d="%MARK%"/></svg><span>nalog</span></span><span>%VERSION%</span><nav aria-label="Footer"><a href="#features">Features</a><a href="#showcase">Showcase</a><a href="#download">Download</a>%LINKS%</nav></footer>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

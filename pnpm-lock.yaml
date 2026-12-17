@@ -8,11 +8,23 @@ importers:
 
   .:
     devDependencies:
+      '@fontsource-variable/archivo':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource-variable/familjen-grotesk':
+        specifier: ^5.3.1
+        version: 5.3.1
       vite:
         specifier: ^8.3.5
         version: 8.4.4
 
 packages:
+
+  '@fontsource-variable/archivo@5.3.1':
+    resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
+
+  '@fontsource-variable/familjen-grotesk@5.3.1':
+    resolution: {integrity: sha512-BePmNYuVVU2kAVccQLLwEFksm/yCPQr8AElWWJ8Jt/O7sU+tTLNFRBpru4wd5JzGTLvh3jULAQ6dCsY08+t+eA==}
 
   '@oxc-project/types@0.162.0':
     resolution: {integrity: sha512-SVukuGasuFVkkizEZzNKauDslMfxkN7zxH/62XF81EBwOutSbuiR+ZfhUNB5ub3qPou2Wdr0Pho2Q5fGal2hLQ==}
@@ -292,6 +304,10 @@ packages:
         optional: true
 
 snapshots:
+
+  '@fontsource-variable/archivo@5.3.1': {}
+
+  '@fontsource-variable/familjen-grotesk@5.3.1': {}
 
   '@oxc-project/types@0.162.0': {}
 
