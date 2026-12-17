@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "windows": { "file": "Analog-1.0.0-setup.exe", "mb": 111, "url": "" },
+  "windows": { "file": "Analog-1.0.0-setup.exe", "mb": 111, "url": "https://github.com/maihusam/minor-landing/releases/download/v1.0.0/Analog-1.0.0-setup.exe" },
   "mac": null,
   "linux": null
 }
