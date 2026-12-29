@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "single": "node single.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/archivo": "^5.3.1",
